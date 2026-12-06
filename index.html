@@ -261,11 +261,16 @@ body.compact .add{width:24px;height:24px;border-radius:6px;font-size:14px}
 .tile b{font-weight:600;font-size:14px;line-height:1.25}
 .tile small{color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}
 @media (max-width:430px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))} .tile i{height:88px}}
-/* кнопка «Запитати в інженера» → Viber */
-.askeng{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:35;display:inline-flex;align-items:center;gap:9px;height:48px;padding:0 18px 0 14px;border-radius:24px;background:#6f5ae8;color:#fff;font-weight:600;font-size:14.5px;text-decoration:none;box-shadow:0 8px 24px rgb(20 16 60 / .32)}
-.askeng:hover{background:#5f49e0}
-.askeng svg{flex:none}
-@media (max-width:760px){.askeng{width:48px;padding:0;justify-content:center} .askeng span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+/* «Запитати в інженера»: кнопка з вибором месенджера */
+.askeng{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:35;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.askb{display:inline-flex;align-items:center;gap:9px;height:48px;padding:0 18px 0 14px;border:0;border-radius:24px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:14.5px;box-shadow:0 8px 24px rgb(0 20 50 / .3)}
+.askb svg{flex:none}
+.askm{width:min(270px,calc(100vw - 32px));padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 16px 40px rgb(0 15 35 / .28)}
+.askm p{margin:6px 10px 8px;color:var(--muted);font-size:13px}
+.askm a{display:flex;align-items:center;gap:11px;padding:11px 10px;border-radius:9px;color:var(--ink);font-weight:600;text-decoration:none}
+.askm a:hover{background:var(--soft)}
+.askm i{flex:none;width:11px;height:11px;border-radius:50%}
+@media (max-width:760px){.askb{width:48px;padding:0;justify-content:center} .askb span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 </style>
 </head>
 <body>
@@ -306,7 +311,15 @@ body.compact .add{width:24px;height:24px;border-radius:6px;font-size:14px}
   <div class="df" id="dfoot"></div>
 </aside>
 
-<a class="askeng" id="askeng" href="viber://chat?number=%2B380732382997"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="currentColor" d="M12 2.5c-5.2 0-9 3.4-9 7.9 0 2.5 1.2 4.7 3.2 6.2v3.6c0 .5.6.8 1 .5l3-2.3c.6.1 1.2.1 1.8.1 5.2 0 9-3.4 9-8.1s-3.8-7.9-9-7.9Zm4.3 10.8c-.2.6-1.1 1.1-1.6 1.2-.4.1-1 .1-1.6-.1-1.1-.4-2.4-1-3.7-2.6-1-1.2-1.5-2.3-1.7-3-.2-.9.3-1.8.9-2.2.3-.2.7-.2.9.1l.9 1.3c.2.3.1.6-.1.8l-.5.5c-.1.2-.1.4 0 .6.3.6.8 1.2 1.3 1.6.4.4.9.7 1.4.9.2.1.4 0 .5-.1l.5-.6c.2-.3.5-.3.8-.2l1.4.8c.3.2.4.6.3 1Z"/></svg><span data-t="askeng"></span></a>
+<div class="askeng" id="askeng">
+  <div class="askm" id="askm" hidden><p data-t="ask_hint"></p>
+    <a data-m="viber" href="viber://chat?number=%2B380732382997"><i style="background:#7360F2"></i>Viber</a>
+    <a data-m="telegram" href="https://t.me/Aquaforesight" target="_blank" rel="noopener"><i style="background:#229ED9"></i>Telegram</a>
+    <a data-m="whatsapp" href="https://wa.me/380732382997" target="_blank" rel="noopener"><i style="background:#1DA851"></i>WhatsApp</a>
+    <a href="tel:+380732382997"><i style="background:var(--accent)"></i><span><span data-t="ask_call"></span> 073 238 29 97</span></a>
+  </div>
+  <button type="button" class="askb" id="askb" aria-expanded="false" aria-controls="askm"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="currentColor" d="M12 3C6.9 3 3 6.5 3 10.9c0 2.4 1.2 4.6 3.1 6v3.5c0 .5.6.8 1 .5l3.1-2.3c.6.1 1.2.1 1.8.1 5.1 0 9-3.5 9-7.8S17.1 3 12 3Zm-4 9.2a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Zm4 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6Z"/></svg><span data-t="askeng"></span></button>
+</div>
 <script>
 const PHONE = '073-238-29-97', LINK = 'https://piclink.me/aquaforesight';
 const MSG = {
@@ -326,7 +339,7 @@ const SECT = {
  19:['Комплектуючі до осмосу','Комплектующие для осмоса','Reverse osmosis parts'],20:['УФ-стерилізація та озонування','УФ-стерилизация и озонирование','UV sterilisation and ozonation'],21:['Механічна очистка води','Механическая очистка воды','Mechanical filtration'],
  23:['Станції дозування і ємності','Станции дозирования и ёмкости','Dosing stations and tanks'],24:['Хімічні реагенти','Химические реагенты','Water treatment chemicals'],25:['Помпи для бутильованої води','Помпы для бутилированной воды','Bottled water pumps']};
 const L = {
- uk:{askeng:'Запитати в інженера',title:'Каталог і ціни',ph:'Назва, код або артикул',order:'Мій список',task:'Що прибрати з води',sort:'Сортування',s_def:'за розділами',s_pu:'ціна ↑ дешевші',s_pd:'ціна ↓ дорожчі',s_c:'за кодом',s_n:'за назвою',contact_s:'Звʼязатися',
+ uk:{ask_hint:'Напишіть інженеру, де вам зручно',ask_call:'Подзвонити:',askeng:'Запитати в інженера',title:'Каталог і ціни',ph:'Назва, код або артикул',order:'Мій список',task:'Що прибрати з води',sort:'Сортування',s_def:'за розділами',s_pu:'ціна ↑ дешевші',s_pd:'ціна ↓ дорожчі',s_c:'за кодом',s_n:'за назвою',contact_s:'Звʼязатися',
   rm:['Жорсткість','Залізо','Марганець','Органіка, колір','Амоній','Нітрати','Сірководень','Хлор','Каламутність','Корекція pH','Солі','Бактерії'],
   items:'товарів',sections:'Розділи',updated:'ціни оновлено',shown:'показано',f_stock:'є в наявності',f_priced:'лише з ціною',compact:'компактно',
   hint0:'Оберіть одну чи кілька задач: залишаться товари, які закривають усі.',hint1:'Знайдено:',reset:'Скинути фільтри',
@@ -340,7 +353,7 @@ const L = {
   o_copied:'Відкриваємо чат. Якщо поле повідомлення порожнє, натисніть «Вставити» й надішліть.',o_open:'Відкрити контакти',o_manual:'Скопіюйте текст і надішліть нам:',
   o_need:'Вкажіть імʼя, прізвище і телефон',o_viber:'Замовлення скопійоване. На сторінці контактів натисніть Viber, а в чаті — «Вставити» й надішліть.',o_clear:'Очистити',o_hdr:'Замовлення з каталогу Аква Форсайт',
   foot:'Ціни в гривнях, оновлюються щодня. Наявність і підсумкову вартість підтверджує менеджер.',lang_note:'Назви товарів подано українською.'},
- ru:{askeng:'Спросить инженера',title:'Каталог и цены',ph:'Название, код или артикул',order:'Мой список',task:'Что убрать из воды',sort:'Сортировка',s_def:'по разделам',s_pu:'цена ↑ дешевле',s_pd:'цена ↓ дороже',s_c:'по коду',s_n:'по названию',contact_s:'Связаться',
+ ru:{ask_hint:'Напишите инженеру, где вам удобно',ask_call:'Позвонить:',askeng:'Спросить инженера',title:'Каталог и цены',ph:'Название, код или артикул',order:'Мой список',task:'Что убрать из воды',sort:'Сортировка',s_def:'по разделам',s_pu:'цена ↑ дешевле',s_pd:'цена ↓ дороже',s_c:'по коду',s_n:'по названию',contact_s:'Связаться',
   rm:['Жёсткость','Железо','Марганец','Органика, цвет','Аммоний','Нитраты','Сероводород','Хлор','Мутность','Коррекция pH','Соли','Бактерии'],
   items:'товаров',sections:'Разделы',updated:'цены обновлены',shown:'показано',f_stock:'есть в наличии',f_priced:'только с ценой',compact:'компактно',
   hint0:'Выберите одну или несколько задач: останутся товары, которые закрывают все.',hint1:'Найдено:',reset:'Сбросить фильтры',
@@ -355,7 +368,7 @@ const L = {
   o_copied:'Открываем чат. Если поле сообщения пустое, нажмите «Вставить» и отправьте.',o_open:'Открыть контакты',o_manual:'Скопируйте текст и отправьте нам:',
   o_need:'Укажите имя, фамилию и телефон',o_viber:'Заказ скопирован. На странице контактов нажмите Viber, а в чате — «Вставить» и отправьте.',o_clear:'Очистить',o_hdr:'Заказ из каталога Аква Форсайт',
   foot:'Цены в гривнах, обновляются ежедневно. Наличие и итоговую стоимость подтверждает менеджер.',lang_note:'Названия товаров указаны на украинском.'},
- en:{askeng:'Ask an engineer',title:'Catalogue and prices',ph:'Name, code or part number',order:'My list',task:'What to remove from water',sort:'Sort',s_def:'by section',s_pu:'price ↑ low first',s_pd:'price ↓ high first',s_c:'by code',s_n:'by name',contact_s:'Contact us',
+ en:{ask_hint:'Message our engineer',ask_call:'Call:',askeng:'Ask an engineer',title:'Catalogue and prices',ph:'Name, code or part number',order:'My list',task:'What to remove from water',sort:'Sort',s_def:'by section',s_pu:'price ↑ low first',s_pd:'price ↓ high first',s_c:'by code',s_n:'by name',contact_s:'Contact us',
   rm:['Hardness','Iron','Manganese','Organics, colour','Ammonium','Nitrates','Hydrogen sulfide','Chlorine','Turbidity','pH correction','Dissolved salts','Bacteria'],
   items:'products',sections:'Sections',updated:'prices updated',shown:'shown',f_stock:'in stock',f_priced:'with price only',compact:'compact',
   hint0:'Pick one or more problems: only products that solve all of them stay.',hint1:'Found:',reset:'Clear filters',
@@ -713,7 +726,13 @@ function start(payload){
   chrome(); render();
 }
 chrome();
-try { if (window.top !== window.self){ const a = $('askeng'); a.href = LINK; a.target = '_blank'; a.rel = 'noopener'; } } catch (e) { const a = $('askeng'); a.href = LINK; a.target = '_blank'; a.rel = 'noopener'; }
+(() => { const w = $('askeng'), m = $('askm'), bt = $('askb'); let framed = false; try { framed = window.top !== window.self; } catch (e) { framed = true; }
+  if (framed){ const v = m.querySelector('[data-m=viber]'); v.href = LINK; v.target = '_blank'; v.rel = 'noopener'; }   // viber:// у вбудованій рамці не відкривається
+  const open = o => { m.hidden = !o; bt.setAttribute('aria-expanded', o); };
+  bt.addEventListener('click', () => open(m.hidden));
+  document.addEventListener('click', e => { if (!m.hidden && !w.contains(e.target)) open(false); else if (e.target.closest('.askm a')) setTimeout(() => open(false), 400); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden){ open(false); bt.focus(); } });
+})();
 /*INLINE*/fetch('data.json', {cache:'no-cache'}).then(r => r.json()).then(start)
   .catch(() => { $('list').innerHTML = `<p class="empty">${st.lang === 'en' ? 'Could not load the catalogue. Refresh the page.' : st.lang === 'ru' ? 'Не удалось загрузить каталог. Обновите страницу.' : 'Не вдалося завантажити каталог. Оновіть сторінку.'}</p>`; });
 </script>
