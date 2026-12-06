@@ -252,6 +252,20 @@ body.compact .add{width:24px;height:24px;border-radius:6px;font-size:14px}
   #sheetl button span:last-child{color:var(--muted);font-size:13px}
   #sheetl button.on{color:var(--accent);font-weight:700}
 }
+/* стартова сітка розділів з фото */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0 8px}
+.tile{display:grid;grid-template-rows:auto 1fr auto;gap:6px;padding:10px 10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-align:left;transition:border-color .15s}
+.tile:hover{border-color:var(--accent)}
+.tile i{display:flex;align-items:center;justify-content:center;height:104px;padding:8px;border-radius:8px;background:var(--soft)}
+.tile img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.tile b{font-weight:600;font-size:14px;line-height:1.25}
+.tile small{color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}
+@media (max-width:430px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))} .tile i{height:88px}}
+/* кнопка «Запитати в інженера» → Viber */
+.askeng{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:35;display:inline-flex;align-items:center;gap:9px;height:48px;padding:0 18px 0 14px;border-radius:24px;background:#6f5ae8;color:#fff;font-weight:600;font-size:14.5px;text-decoration:none;box-shadow:0 8px 24px rgb(20 16 60 / .32)}
+.askeng:hover{background:#5f49e0}
+.askeng svg{flex:none}
+@media (max-width:760px){.askeng{width:48px;padding:0;justify-content:center} .askeng span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 </style>
 </head>
 <body>
@@ -292,6 +306,7 @@ body.compact .add{width:24px;height:24px;border-radius:6px;font-size:14px}
   <div class="df" id="dfoot"></div>
 </aside>
 
+<a class="askeng" id="askeng" href="viber://chat?number=%2B380732382997"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="currentColor" d="M12 2.5c-5.2 0-9 3.4-9 7.9 0 2.5 1.2 4.7 3.2 6.2v3.6c0 .5.6.8 1 .5l3-2.3c.6.1 1.2.1 1.8.1 5.2 0 9-3.4 9-8.1s-3.8-7.9-9-7.9Zm4.3 10.8c-.2.6-1.1 1.1-1.6 1.2-.4.1-1 .1-1.6-.1-1.1-.4-2.4-1-3.7-2.6-1-1.2-1.5-2.3-1.7-3-.2-.9.3-1.8.9-2.2.3-.2.7-.2.9.1l.9 1.3c.2.3.1.6-.1.8l-.5.5c-.1.2-.1.4 0 .6.3.6.8 1.2 1.3 1.6.4.4.9.7 1.4.9.2.1.4 0 .5-.1l.5-.6c.2-.3.5-.3.8-.2l1.4.8c.3.2.4.6.3 1Z"/></svg><span data-t="askeng"></span></a>
 <script>
 const PHONE = '073-238-29-97', LINK = 'https://piclink.me/aquaforesight';
 const MSG = {
@@ -311,7 +326,7 @@ const SECT = {
  19:['Комплектуючі до осмосу','Комплектующие для осмоса','Reverse osmosis parts'],20:['УФ-стерилізація та озонування','УФ-стерилизация и озонирование','UV sterilisation and ozonation'],21:['Механічна очистка води','Механическая очистка воды','Mechanical filtration'],
  23:['Станції дозування і ємності','Станции дозирования и ёмкости','Dosing stations and tanks'],24:['Хімічні реагенти','Химические реагенты','Water treatment chemicals'],25:['Помпи для бутильованої води','Помпы для бутилированной воды','Bottled water pumps']};
 const L = {
- uk:{title:'Каталог і ціни',ph:'Назва, код або артикул',order:'Мій список',task:'Що прибрати з води',sort:'Сортування',s_def:'за розділами',s_pu:'ціна ↑ дешевші',s_pd:'ціна ↓ дорожчі',s_c:'за кодом',s_n:'за назвою',contact_s:'Звʼязатися',
+ uk:{askeng:'Запитати в інженера',title:'Каталог і ціни',ph:'Назва, код або артикул',order:'Мій список',task:'Що прибрати з води',sort:'Сортування',s_def:'за розділами',s_pu:'ціна ↑ дешевші',s_pd:'ціна ↓ дорожчі',s_c:'за кодом',s_n:'за назвою',contact_s:'Звʼязатися',
   rm:['Жорсткість','Залізо','Марганець','Органіка, колір','Амоній','Нітрати','Сірководень','Хлор','Каламутність','Корекція pH','Солі','Бактерії'],
   items:'товарів',sections:'Розділи',updated:'ціни оновлено',shown:'показано',f_stock:'є в наявності',f_priced:'лише з ціною',compact:'компактно',
   hint0:'Оберіть одну чи кілька задач: залишаться товари, які закривають усі.',hint1:'Знайдено:',reset:'Скинути фільтри',
@@ -325,7 +340,7 @@ const L = {
   o_copied:'Відкриваємо чат. Якщо поле повідомлення порожнє, натисніть «Вставити» й надішліть.',o_open:'Відкрити контакти',o_manual:'Скопіюйте текст і надішліть нам:',
   o_need:'Вкажіть імʼя, прізвище і телефон',o_viber:'Замовлення скопійоване. На сторінці контактів натисніть Viber, а в чаті — «Вставити» й надішліть.',o_clear:'Очистити',o_hdr:'Замовлення з каталогу Аква Форсайт',
   foot:'Ціни в гривнях, оновлюються щодня. Наявність і підсумкову вартість підтверджує менеджер.',lang_note:'Назви товарів подано українською.'},
- ru:{title:'Каталог и цены',ph:'Название, код или артикул',order:'Мой список',task:'Что убрать из воды',sort:'Сортировка',s_def:'по разделам',s_pu:'цена ↑ дешевле',s_pd:'цена ↓ дороже',s_c:'по коду',s_n:'по названию',contact_s:'Связаться',
+ ru:{askeng:'Спросить инженера',title:'Каталог и цены',ph:'Название, код или артикул',order:'Мой список',task:'Что убрать из воды',sort:'Сортировка',s_def:'по разделам',s_pu:'цена ↑ дешевле',s_pd:'цена ↓ дороже',s_c:'по коду',s_n:'по названию',contact_s:'Связаться',
   rm:['Жёсткость','Железо','Марганец','Органика, цвет','Аммоний','Нитраты','Сероводород','Хлор','Мутность','Коррекция pH','Соли','Бактерии'],
   items:'товаров',sections:'Разделы',updated:'цены обновлены',shown:'показано',f_stock:'есть в наличии',f_priced:'только с ценой',compact:'компактно',
   hint0:'Выберите одну или несколько задач: останутся товары, которые закрывают все.',hint1:'Найдено:',reset:'Сбросить фильтры',
@@ -340,7 +355,7 @@ const L = {
   o_copied:'Открываем чат. Если поле сообщения пустое, нажмите «Вставить» и отправьте.',o_open:'Открыть контакты',o_manual:'Скопируйте текст и отправьте нам:',
   o_need:'Укажите имя, фамилию и телефон',o_viber:'Заказ скопирован. На странице контактов нажмите Viber, а в чате — «Вставить» и отправьте.',o_clear:'Очистить',o_hdr:'Заказ из каталога Аква Форсайт',
   foot:'Цены в гривнах, обновляются ежедневно. Наличие и итоговую стоимость подтверждает менеджер.',lang_note:'Названия товаров указаны на украинском.'},
- en:{title:'Catalogue and prices',ph:'Name, code or part number',order:'My list',task:'What to remove from water',sort:'Sort',s_def:'by section',s_pu:'price ↑ low first',s_pd:'price ↓ high first',s_c:'by code',s_n:'by name',contact_s:'Contact us',
+ en:{askeng:'Ask an engineer',title:'Catalogue and prices',ph:'Name, code or part number',order:'My list',task:'What to remove from water',sort:'Sort',s_def:'by section',s_pu:'price ↑ low first',s_pd:'price ↓ high first',s_c:'by code',s_n:'by name',contact_s:'Contact us',
   rm:['Hardness','Iron','Manganese','Organics, colour','Ammonium','Nitrates','Hydrogen sulfide','Chlorine','Turbidity','pH correction','Dissolved salts','Bacteria'],
   items:'products',sections:'Sections',updated:'prices updated',shown:'shown',f_stock:'in stock',f_priced:'with price only',compact:'compact',
   hint0:'Pick one or more problems: only products that solve all of them stay.',hint1:'Found:',reset:'Clear filters',
@@ -432,6 +447,7 @@ function render(){
   shown = DATA.filter(match);
   const filtered = shown.length !== DATA.length;
   let html = '';
+  if (!filtered) html += `<div class="tiles" id="tiles">${SECS.map(s => { const n = DATA.filter(d => d.t === s).length; return n ? `<button type="button" class="tile" data-to="s${s}"><i><img src="sec-${s}.webp" alt="" loading="lazy" width="120" height="120" onerror="this.parentNode.hidden=true"></i><b>${esc(secTitle(s))}</b><small>${nf(n)} ${T('items')}</small></button>` : ''; }).join('')}</div>`;
   for (const s of SECS){
     const items = shown.filter(d => d.t === s);
     if (!items.length) continue;
@@ -465,6 +481,11 @@ function rail(){
   $('secbtn').innerHTML = cs.length ? `<span>${T('sections')}: ${esc(secTitle(cur))}</span>` : `<span>${T('sections')}</span>`;
   $('sheetl').innerHTML = cs.map(x => `<button type="button" class="${x === cur ? 'on' : ''}" data-to="s${x}" data-sh="1"><span>${esc(secTitle(x))}</span><span>${shown.filter(d => d.t === x).length}</span></button>`).join('');
 }
+// перехід до розділу: список довгий і домальовується під час прокрутки, тому доводимо позицію в кілька кроків
+function jump(el){ if (!el) return; const h = el.querySelector('.sech') || el; let n = 0, ok = 0;
+  const step = () => { const off = document.querySelector('.top').offsetHeight + ($('secbtn').offsetHeight || 0) + 12, y = Math.max(0, Math.round(h.getBoundingClientRect().top + scrollY - off));
+    if (Math.abs(y - scrollY) > 2){ ok = 0; scrollTo({top: y, behavior: 'instant'}); } else ok++;
+    if (ok < 4 && n++ < 40) setTimeout(step, 50); }; step(); }
 function sheet(o){ $('sheet').hidden = $('sheetbg').hidden = !o; document.body.style.overflow = o ? 'hidden' : ''; }
 function rmBtn(){ const n = st.rm.size; $('rmbtn').innerHTML = `<span>${T('task')}</span>${n ? `<b>${n}</b>` : ''}`; }
 let spyT = 0;
@@ -589,7 +610,7 @@ document.addEventListener('click', e => {
   else if (b.id === 'rmbtn'){ const o = !$('rm').classList.contains('open'); $('rm').classList.toggle('open', o); b.setAttribute('aria-expanded', o); }
   else if (d.f){ st[d.f] = !st[d.f]; save(); chrome(); if (d.f !== 'compact') render(); }
   else if (b.id === 'reset'){ st.q = ''; $('q').value = ''; st.rm.clear(); rmBtn(); st.priced = st.stock = false; chrome(); render(); }
-  else if (d.to){ const el = document.getElementById(d.to); if (d.sh){ sheet(false); setTimeout(() => { if (!el) return; const h = el.querySelector('.sech') || el; const off = document.querySelector('.top').offsetHeight + $('secbtn').offsetHeight + 16; scrollTo({top: h.getBoundingClientRect().top + scrollY - off, behavior:'instant'}); }, 30); } else el?.scrollIntoView({block:'start'}); }
+  else if (d.to){ if (d.sh) sheet(false); jump(document.getElementById(d.to)); }
   else if (d.go){ const it = DATA[+d.go]; st.q = ''; $('q').value = ''; st.rm.clear(); st.priced = st.stock = false; chrome(); render();
     const el = document.getElementById('i' + it._i); if (el){ el.open = true; el.scrollIntoView({block:'center'}); } }
   else if (b.id === 'cart') openDrawer(true);
@@ -692,6 +713,7 @@ function start(payload){
   chrome(); render();
 }
 chrome();
+try { if (window.top !== window.self){ const a = $('askeng'); a.href = LINK; a.target = '_blank'; a.rel = 'noopener'; } } catch (e) { const a = $('askeng'); a.href = LINK; a.target = '_blank'; a.rel = 'noopener'; }
 /*INLINE*/fetch('data.json', {cache:'no-cache'}).then(r => r.json()).then(start)
   .catch(() => { $('list').innerHTML = `<p class="empty">${st.lang === 'en' ? 'Could not load the catalogue. Refresh the page.' : st.lang === 'ru' ? 'Не удалось загрузить каталог. Обновите страницу.' : 'Не вдалося завантажити каталог. Оновіть сторінку.'}</p>`; });
 </script>
