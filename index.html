@@ -278,6 +278,8 @@ body.compact .add{width:24px;height:24px;border-radius:6px;font-size:14px}
 .askm a:hover{background:var(--soft)}
 .askm i{flex:none;width:11px;height:11px;border-radius:50%}
 @media (max-width:760px){.askb{width:48px;padding:0;justify-content:center} .askb span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+.fresh{margin:2px 0 12px;font-size:13px;line-height:1.45;color:var(--muted)}
+.fresh.old{padding:8px 11px;border:1px solid #E9C46A;border-radius:10px;background:#FFF6DC;color:#6B4E00;font-weight:500}
 </style>
 </head>
 <body>
@@ -295,6 +297,7 @@ body.compact .add{width:24px;height:24px;border-radius:6px;font-size:14px}
     <button type="button" class="secbtn" id="secbtn"></button>
     <section class="tools">
       <div class="headline"><h1 data-t="title"></h1><span id="stats"></span></div>
+      <p class="fresh" id="fresh" hidden></p>
       <div class="opts mob" hidden><div class="seg" role="group" data-seg="lang"><button type="button" data-lang="uk" aria-pressed="true">UA</button><button type="button" data-lang="ru" aria-pressed="false">RU</button></div></div>
       <div>
         <div class="lbl" data-t="task"></div>
@@ -344,11 +347,13 @@ const SECT = {
  12:["Системи пом'якшення",'Системы умягчения','Water softeners'],13:['Системи комплексної очистки','Системы комплексной очистки','Multi-purpose treatment systems'],15:['Кабінети без завантаження','Кабинеты без загрузки','Cabinet units without media'],
  16:['Зворотний осмос','Обратный осмос','Reverse osmosis'],17:['Мембрани та комплектуючі','Мембраны и комплектующие','Membranes and parts'],18:['Картриджі','Картриджи','Cartridges'],
  19:['Комплектуючі до осмосу','Комплектующие для осмоса','Reverse osmosis parts'],20:['УФ-стерилізація та озонування','УФ-стерилизация и озонирование','UV sterilisation and ozonation'],21:['Механічна очистка води','Механическая очистка воды','Mechanical filtration'],
- 23:['Станції дозування і ємності','Станции дозирования и ёмкости','Dosing stations and tanks'],24:['Хімічні реагенти','Химические реагенты','Water treatment chemicals'],25:['Помпи для бутильованої води','Помпы для бутилированной воды','Bottled water pumps']};
+ 23:['Станції дозування і ємності','Станции дозирования и ёмкости','Dosing stations and tanks'],24:['Хімічні реагенти','Химические реагенты','Water treatment chemicals'],25:['Помпи для бутильованої води','Помпы для бутилированной воды','Bottled water pumps'],
+ 14:['Трубопроводи PVC-U','Трубопроводы PVC-U','PVC-U piping'],22:['Насоси Lowara','Насосы Lowara','Lowara pumps'],26:['Напірна фільтрація','Напорная фильтрация','Pressure filtration'],
+ 30:['Промисловий зворотний осмос','Промышленный обратный осмос','Industrial reverse osmosis'],31:['Озонування','Озонирование','Ozonation'],32:['Фармацевтика: системи й осмос','Фармацевтика: системы и осмос','Pharmaceutical water systems']};
 const L = {
  uk:{ask_hint:'Напишіть інженеру, де вам зручно',ask_call:'Подзвонити:',askeng:'Запитати в інженера',title:'Каталог і ціни',ph:'Назва, код або артикул',order:'Кошик',task:'Що прибрати з води',sort:'Сортування',s_def:'за розділами',s_pu:'ціна ↑ дешевші',s_pd:'ціна ↓ дорожчі',s_c:'за кодом',s_n:'за назвою',contact_s:'Звʼязатися',
   rm:['Жорсткість','Залізо','Марганець','Органіка, колір','Амоній','Нітрати','Сірководень','Хлор','Каламутність','Корекція pH','Солі','Бактерії'],
-  items:'товарів',sections:'Розділи',updated:'ціни оновлено',shown:'показано',f_stock:'є в наявності',f_priced:'лише з ціною',compact:'компактно',
+  items:'товарів',sections:'Розділи',updated:'ціни оновлено',o_req:'під замовлення',at:'о',o_pd:'Ціни з прайсу від',fresh_ok:'Ціни оновлено {d}. Перед оплатою менеджер підтвердить ціну й наявність.',fresh_old:'Ціни востаннє оновлено {d}, тож могли змінитися. Актуальну ціну й наявність підтвердить менеджер перед оплатою.',shown:'показано',f_stock:'є в наявності',f_priced:'лише з ціною',compact:'компактно',
   hint0:'Оберіть одну чи кілька задач: залишаться товари, які закривають усі.',hint1:'Знайдено:',reset:'Скинути фільтри',
   ask:'ціну уточнюйте',per:'за',st:['немає в наявності','в наявності','під замовлення'],pack:'Фасовка',price:'Ціна',qty:'К-сть',comp:'Склад комплекту',
   code:'Код',avail:'Наявність',removes:'Прибирає',params:'Параметри',res:'Ресурс',purpose:'Призначення',replace:'Схожі товари',unit1:'1 шт.',
@@ -362,7 +367,7 @@ const L = {
   foot:'Ціни в гривнях, оновлюються щодня. Наявність і підсумкову вартість підтверджує менеджер.',lang_note:'Назви товарів подано українською.'},
  ru:{ask_hint:'Напишите инженеру, где вам удобно',ask_call:'Позвонить:',askeng:'Спросить инженера',title:'Каталог и цены',ph:'Название, код или артикул',order:'Корзина',task:'Что убрать из воды',sort:'Сортировка',s_def:'по разделам',s_pu:'цена ↑ дешевле',s_pd:'цена ↓ дороже',s_c:'по коду',s_n:'по названию',contact_s:'Связаться',
   rm:['Жёсткость','Железо','Марганец','Органика, цвет','Аммоний','Нитраты','Сероводород','Хлор','Мутность','Коррекция pH','Соли','Бактерии'],
-  items:'товаров',sections:'Разделы',updated:'цены обновлены',shown:'показано',f_stock:'есть в наличии',f_priced:'только с ценой',compact:'компактно',
+  items:'товаров',sections:'Разделы',updated:'цены обновлены',o_req:'под заказ',at:'в',o_pd:'Цены из прайса от',fresh_ok:'Цены обновлены {d}. Перед оплатой менеджер подтвердит цену и наличие.',fresh_old:'Цены последний раз обновлялись {d}, поэтому могли измениться. Актуальную цену и наличие подтвердит менеджер перед оплатой.',shown:'показано',f_stock:'есть в наличии',f_priced:'только с ценой',compact:'компактно',
   hint0:'Выберите одну или несколько задач: останутся товары, которые закрывают все.',hint1:'Найдено:',reset:'Сбросить фильтры',
   ask:'цену уточняйте',per:'за',st:['нет в наличии','в наличии','под заказ'],pack:'Фасовка',price:'Цена',qty:'Кол-во',comp:'Состав комплекта',
   code:'Код',avail:'Наличие',removes:'Убирает',params:'Параметры',res:'Ресурс',purpose:'Назначение',replace:'Похожие товары',unit1:'1 шт.',
@@ -377,7 +382,7 @@ const L = {
   foot:'Цены в гривнах, обновляются ежедневно. Наличие и итоговую стоимость подтверждает менеджер.',lang_note:'Названия товаров указаны на украинском.'},
  en:{ask_hint:'Message our engineer',ask_call:'Call:',askeng:'Ask an engineer',title:'Catalogue and prices',ph:'Name, code or part number',order:'Cart',task:'What to remove from water',sort:'Sort',s_def:'by section',s_pu:'price ↑ low first',s_pd:'price ↓ high first',s_c:'by code',s_n:'by name',contact_s:'Contact us',
   rm:['Hardness','Iron','Manganese','Organics, colour','Ammonium','Nitrates','Hydrogen sulfide','Chlorine','Turbidity','pH correction','Dissolved salts','Bacteria'],
-  items:'products',sections:'Sections',updated:'prices updated',shown:'shown',f_stock:'in stock',f_priced:'with price only',compact:'compact',
+  items:'products',sections:'Sections',updated:'prices updated',o_req:'to order',at:'at',o_pd:'Prices as of',fresh_ok:'Prices updated {d}. The manager confirms price and stock before payment.',fresh_old:'Prices were last updated {d} and may have changed. The manager confirms the current price before payment.',shown:'shown',f_stock:'in stock',f_priced:'with price only',compact:'compact',
   hint0:'Pick one or more problems: only products that solve all of them stay.',hint1:'Found:',reset:'Clear filters',
   ask:'price on request',per:'per',st:['out of stock','in stock','to order'],pack:'Pack',price:'Price',qty:'Qty',comp:'Kit contents',
   code:'Code',avail:'Availability',removes:'Removes',params:'Specs',res:'Capacity',purpose:'Purpose',replace:'Similar products',unit1:'1 pc',
@@ -422,6 +427,18 @@ function match(it){
 const qtyIn = it => st.order.filter(o => o.c === it.c).reduce((a, o) => a + o.q, 0);
 const avail = it => it.st == null ? '' : `<span class="av s${it.st}">${T('st')[it.st]}</span>`;
 
+const SECPH = new Set([0, 14, 22, 26, 30, 31, 32]);   // розділи без фото товарів: показуємо фото розділу
+const CD = c => /^Z/.test(c || '') ? '—' : c;
+function fresh(){
+  const el = $('fresh'); if (!el || !META.date) return;
+  const m = /^(\d\d)\.(\d\d)\.(\d{4})/.exec(META.date); if (!m) return;
+  const d0 = new Date(+m[3], +m[2] - 1, +m[1]), now = new Date(); let wd = 0;
+  for (const d = new Date(d0); (d.setDate(d.getDate() + 1), d <= now);) if (d.getDay() % 6) wd++;
+  const when = META.date + (META.time ? ` ${T('at')} ${META.time}` : '');
+  // застарілі: пропущено два робочі дні або сьогодні робочий день, вже після 12:00, а ціни ще вчорашні
+  const old = wd >= 2 || (wd === 1 && now.getDay() % 6 && now.getHours() >= 12 && d0.toDateString() !== now.toDateString() && new Date(now.getFullYear(), now.getMonth(), now.getDate()) > d0 && (now - d0) > 864e5);
+  el.classList.toggle('old', !!old); el.textContent = T(old ? 'fresh_old' : 'fresh_ok').replace('{d}', when); el.hidden = false;
+}
 function row(it){
   const v = prim(it), has = !!v.r, rm = it.rm || [];
   const tags = (it.tags || []).slice(0, 2).map(esc).join(' · ');
@@ -430,7 +447,7 @@ function row(it){
   const sub = it.v.length > 1 || it.t === 1 ? `${T('per')} ${esc(v.l || T('unit1'))}` : '';
   const price = has ? `<b>${money(v.r)}</b>${sub ? `<small>${sub}</small>` : ''}` : `<span class="noprice">${T('ask')}</span>`;
   const q = qtyIn(it);
-  return `<details class="row${has ? '' : ' np'}" id="i${it._i}"><summary><span class="cd">${esc(it.c)}</span><span class="ph${it.si != null ? ' sp' + it.t : ''}"${it.si != null ? ` style="--x:${it.si % 24};--y:${Math.floor(it.si / 24)}"` : ''}></span>`
+  return `<details class="row${has ? '' : ' np'}" id="i${it._i}"><summary><span class="cd">${esc(CD(it.c))}</span><span class="ph${it.si != null ? ' sp' + it.t : ''}"${it.si != null ? ` style="--x:${it.si % 24};--y:${Math.floor(it.si / 24)}"` : SECPH.has(it.t) ? ` style="background:#fff url(sec-${it.t}.webp) center/contain no-repeat"` : ''}></span>`
     + `<span class="main"><span class="name">${esc(NM(it))}</span><span class="meta">${meta}</span></span><span class="chars">${chars}</span>`
     + `<span class="price">${price}</span><button type="button" class="add${q ? ' in' : ''}" data-add="${it._i}" title="${T('add')}" aria-label="${T('add')}">${q || '+'}</button></summary><div class="more"></div></details>`;
 }
@@ -439,7 +456,7 @@ function details(it){
   const vt = it.v.map((x, k) => `<tr><td>${esc(x.l || T('unit1'))}</td><td class="b">${x.r ? money(x.r) : T('ask')}</td><td><button type="button" class="add" data-add="${it._i}" data-v="${k}" title="${T('add')}" aria-label="${T('add')}">+</button></td></tr>`).join('');
   const comp = (it.comp || []).map(x => `<tr><td>${esc(x.n)}</td><td>${esc(x.q || '')}</td></tr>`).join('');
   const params = it.pr ? it.pr.map(p => (p[0] ? esc(p[0]) + ': ' : '') + esc(p[1])).join(' · ') : (it.tags || []).map(esc).join(' · ');
-  const facts = [[T('code'), `<code>${esc(it.c)}</code>`], it.st != null && [T('avail'), avail(it)],
+  const facts = [[T('code'), `<code>${esc(CD(it.c))}</code>`], it.st != null && [T('avail'), avail(it)],
     it.rm && it.rm.length && [T('removes'), it.rm.map(k => T('rm')[k].toLowerCase()).join(', ')], params && [T('params'), params],
     it.res && [T('res'), nf(it.res) + ' л'], it.note && [T('purpose'), esc(it.note)]].filter(Boolean).map(f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('');
   const alts = (it.alt || []).map(code => BYCODE.get(code)).filter(Boolean)
@@ -478,7 +495,7 @@ function render(){
     flush();
   }
   $('list').innerHTML = html || `<p class="empty">${T('empty')}</p>`;
-  $('stats').textContent = `${nf(DATA.length)} ${T('items')} · ${T('updated')} ${META.date}` + (filtered ? ` · ${T('shown')} ${nf(shown.length)}` : '');
+  $('stats').textContent = `${nf(DATA.length)} ${T('items')}` + (filtered ? ` · ${T('shown')} ${nf(shown.length)}` : ''); fresh();
   $('hint').classList.toggle('f', filtered);
   $('hint').innerHTML = filtered ? `${T('hint1')} <b>${nf(shown.length)}</b>. <button type="button" id="reset">${T('reset')}</button>` : T('hint0');
   rail(); spy();
@@ -549,8 +566,8 @@ function refreshAdd(it){
 function orderText(){
   const f = st.form, lines = [T('o_hdr'), ''];
   st.order.forEach((o, k) => { const x = oitem(o); if (!x) return;
-    lines.push(`${k + 1}. ${NM(x.it)}${x.it.v.length > 1 && x.v.l ? ' (' + x.v.l + ')' : ''} [${x.it.c}]: ${o.q} × ${x.v.r ? nf(x.v.r) + ' ₴ = ' + nf(x.v.r * o.q) + ' ₴' : T('o_noprice')}`); });
-  lines.push('', `${T('o_total')}: ${nf(totals().sum)} ₴`, '', `${T('o_sur')}: ${f.s || ''}`, `${T('o_name')}: ${f.n}`, `${T('o_phone')}: ${f.p}`);
+    lines.push(`${k + 1}. ${NM(x.it)}${x.it.v.length > 1 && x.v.l ? ' (' + x.v.l + ')' : ''}${/^Z/.test(x.it.c) ? '' : ` [${x.it.c}]`}: ${o.q} × ${x.v.r ? nf(x.v.r) + ' ₴ = ' + nf(x.v.r * o.q) + ' ₴' : T('o_noprice')}`); });
+  lines.push('', `${T('o_total')}: ${nf(totals().sum)} ₴`, `${T('o_pd')} ${META.date || ''}`, '', `${T('o_sur')}: ${f.s || ''}`, `${T('o_name')}: ${f.n}`, `${T('o_phone')}: ${f.p}`);
   lines.push(`${T('o_rc')}: ${f.rc ? `${f.rs || ''} ${f.rn || ''}, ${f.rp || ''}`.trim() : T('o_rc0')}`);
   if (f.c) lines.push(`${T('o_city')}: ${f.c}`);
   if (f.w) lines.push(`${T('o_wh')}: ${f.w}`);
@@ -571,7 +588,7 @@ function drawer(msg){
     h += '<div>' + st.order.map((o, k) => { const x = oitem(o); if (!x) return '';
       return `<div class="ol"><div class="on">${esc(NM(x.it))}</div><div class="qty"><button type="button" data-q="${k}" data-d="-1" aria-label="−">−</button><input type="number" min="1" value="${o.q}" data-qi="${k}" aria-label="${T('qty')}"><button type="button" data-q="${k}" data-d="1" aria-label="+">+</button></div>`
         + `<div class="os">${x.v.r ? nf(x.v.r * o.q) + ' ₴' : '—'}</div><button type="button" class="rm" data-del="${k}" aria-label="×">×</button>`
-        + `<div class="om"><code>${esc(x.it.c)}</code>${x.it.v.length > 1 && x.v.l ? ' · ' + esc(x.v.l) : ''} · ${x.v.r ? nf(x.v.r) + ' ₴' : T('o_noprice')}</div></div>`; }).join('') + '</div>';
+        + `<div class="om">${/^Z/.test(x.it.c) ? T('o_req') : `<code>${esc(x.it.c)}</code>`}${x.it.v.length > 1 && x.v.l ? ' · ' + esc(x.v.l) : ''} · ${x.v.r ? nf(x.v.r) + ' ₴' : T('o_noprice')}</div></div>`; }).join('') + '</div>';
     h += `<dl class="tot"><dt class="big">${T('o_total')}</dt><dd class="big">${nf(t.sum)} ₴</dd></dl>`;
     if (t.unk) h += `<p class="note">${T('o_noprice')}: ${t.unk}</p>`;
     const f = st.form;
@@ -626,8 +643,8 @@ async function submitOrder(){
   const F = st.form, b = $('osubmit');
   if ($('f-hp') && $('f-hp').value) return;
   sending = true; if (b){ b.disabled = true; b.textContent = T('o_sending'); }
-  const items = st.order.map(o => { const x = oitem(o); return x && {c: x.it.c, name: x.it.n, l: x.it.v.length > 1 ? x.v.l || '' : '', q: o.q, r: x.v.r || 0}; }).filter(Boolean);
-  const body = {items, s: F.s, n: F.n, p: F.p, rc: +F.rc || 0, rs: F.rs, rn: F.rn, rp: F.rp, c: F.c, w: F.w, pay: L.uk.pays[+F.pay], ed: +F.pay ? F.ed : '', m: F.m, nc: !!F.nc, mm: !!F.mm, lang: st.lang, hp: ''};
+  const items = st.order.map(o => { const x = oitem(o); return x && {c: /^Z/.test(x.it.c) ? '' : x.it.c, name: x.it.n, l: x.it.v.length > 1 ? x.v.l || '' : '', q: o.q, r: x.v.r || 0}; }).filter(Boolean);
+  const body = {items, s: F.s, n: F.n, p: F.p, rc: +F.rc || 0, rs: F.rs, rn: F.rn, rp: F.rp, c: F.c, w: F.w, pay: L.uk.pays[+F.pay], ed: +F.pay ? F.ed : '', m: F.m, nc: !!F.nc, mm: !!F.mm, lang: st.lang, pd: META.date || '', hp: ''};
   let res = null;
   try {
     const r = await fetch(ORDER_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(body)});
