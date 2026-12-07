@@ -226,7 +226,14 @@ body.compact .add{width:24px;height:24px;border-radius:6px;font-size:14px}
   .cart .cs{display:none}
   .cart b.cn{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--accent-ink);color:var(--accent);font-size:12px}
 }
-@media (max-width: 360px){ .cart .cl{display:none} .cart::before{content:"🛒";font-size:15px} }
+@media (max-width: 360px){ .cart .cl{display:none} }
+.cart .ci{flex:none}
+.cart.bump{animation:bump .35s ease}
+@keyframes bump{40%{transform:scale(1.12)}}
+@media (prefers-reduced-motion: reduce){.cart.bump{animation:none}}
+.btn.big{flex-basis:100%;height:46px;font-size:15px}
+.df .btn.msg{height:32px;font-size:12.5px;padding:0 11px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .sortl{gap:6px}.sortl select{border:0;background:none;font:inherit;font-weight:600;color:var(--ink);padding:0 2px;cursor:pointer}
 .secbtn,.rmbtn{display:none}
 .sheet,.sheetbg{display:none}
@@ -339,47 +346,47 @@ const SECT = {
  19:['Комплектуючі до осмосу','Комплектующие для осмоса','Reverse osmosis parts'],20:['УФ-стерилізація та озонування','УФ-стерилизация и озонирование','UV sterilisation and ozonation'],21:['Механічна очистка води','Механическая очистка воды','Mechanical filtration'],
  23:['Станції дозування і ємності','Станции дозирования и ёмкости','Dosing stations and tanks'],24:['Хімічні реагенти','Химические реагенты','Water treatment chemicals'],25:['Помпи для бутильованої води','Помпы для бутилированной воды','Bottled water pumps']};
 const L = {
- uk:{ask_hint:'Напишіть інженеру, де вам зручно',ask_call:'Подзвонити:',askeng:'Запитати в інженера',title:'Каталог і ціни',ph:'Назва, код або артикул',order:'Мій список',task:'Що прибрати з води',sort:'Сортування',s_def:'за розділами',s_pu:'ціна ↑ дешевші',s_pd:'ціна ↓ дорожчі',s_c:'за кодом',s_n:'за назвою',contact_s:'Звʼязатися',
+ uk:{ask_hint:'Напишіть інженеру, де вам зручно',ask_call:'Подзвонити:',askeng:'Запитати в інженера',title:'Каталог і ціни',ph:'Назва, код або артикул',order:'Кошик',task:'Що прибрати з води',sort:'Сортування',s_def:'за розділами',s_pu:'ціна ↑ дешевші',s_pd:'ціна ↓ дорожчі',s_c:'за кодом',s_n:'за назвою',contact_s:'Звʼязатися',
   rm:['Жорсткість','Залізо','Марганець','Органіка, колір','Амоній','Нітрати','Сірководень','Хлор','Каламутність','Корекція pH','Солі','Бактерії'],
   items:'товарів',sections:'Розділи',updated:'ціни оновлено',shown:'показано',f_stock:'є в наявності',f_priced:'лише з ціною',compact:'компактно',
   hint0:'Оберіть одну чи кілька задач: залишаться товари, які закривають усі.',hint1:'Знайдено:',reset:'Скинути фільтри',
   ask:'ціну уточнюйте',per:'за',st:['немає в наявності','в наявності','під замовлення'],pack:'Фасовка',price:'Ціна',qty:'К-сть',comp:'Склад комплекту',
   code:'Код',avail:'Наявність',removes:'Прибирає',params:'Параметри',res:'Ресурс',purpose:'Призначення',replace:'Схожі товари',unit1:'1 шт.',
   buy:'Купити на сайті',add:'Додати до списку',added:'У списку',empty:'Нічого не знайдено. Змініть запит або скиньте фільтри.',
-  o_empty:'Список порожній. Натискайте «+» біля товарів, які вас цікавлять.',o_total:'Разом',o_noprice:'ціну уточнить менеджер',
-  o_name:'Імʼя',o_ed:'ЄДРПОУ / ІПН або назва платника',o_opt:'необовʼязково',o_need_ed:'Вкажіть ЄДРПОУ / ІПН або назву компанії-платника',o_nc:'Замовлення підтверджую (не передзвонювати)',o_mm:'Звʼязок через месенджер',o_rc:'Отримувач',o_rc0:'Я',o_rc1:'Інша людина',o_rs:'Прізвище отримувача',o_rn:'Імʼя отримувача',o_rp:'Телефон отримувача',o_need_r:'Вкажіть прізвище, імʼя і телефон отримувача',o_sur:'Прізвище',o_phone:'Телефон',o_city:'Місто (Нова пошта)',o_wh:'Відділення або поштомат',o_city_ph:'Почніть вводити назву',o_wh_ph:'Номер або вулиця',o_city_first:'Спершу оберіть місто',o_none:'Не знайдено, залиште як є',o_load:'Шукаємо…',o_pay:'Оплата',o_comment:'Коментар',
+  o_empty:'Кошик порожній. Натискайте «+» біля товарів, які хочете замовити.',o_total:'Разом',o_noprice:'ціну уточнить менеджер',
+  o_name:'Імʼя',o_ed:'ЄДРПОУ / ІПН або назва платника',o_opt:'необовʼязково',o_need_ed:'Вкажіть ЄДРПОУ / ІПН або назву компанії-платника',o_nc:'Не телефонуйте для уточнення — замовлення підтверджую',o_mm:'Якщо є питання — напишіть у Viber / Telegram, а не дзвоніть',o_rc:'Отримувач',o_rc0:'Я',o_rc1:'Інша людина',o_rs:'Прізвище отримувача',o_rn:'Імʼя отримувача',o_rp:'Телефон отримувача',o_need_r:'Вкажіть прізвище, імʼя і телефон отримувача',o_sur:'Прізвище',o_phone:'Телефон',o_city:'Місто (Нова пошта)',o_wh:'Відділення або поштомат',o_city_ph:'Почніть вводити назву',o_wh_ph:'Номер або вулиця',o_city_first:'Спершу оберіть місто',o_none:'Не знайдено, залиште як є',o_load:'Шукаємо…',o_pay:'Оплата',o_comment:'Коментар',
   pays:['Накладений платіж (післяплата)','Оплата на рахунок ФОП','Рахунок-фактура з ПДВ'],
-  o_send:'Надіслати замовлення',o_how:'Натисніть месенджер, яким користуєтесь: відкриється чат з нами і готове замовлення. Якщо текст не з\u02BCявився, натисніть «Вставити» — замовлення вже скопійоване. Менеджер підтвердить наявність і ціну.',
+  o_send:'Оформити замовлення',o_dup:'Або надішліть замовлення в месенджер:',o_sending:'Надсилаємо…',o_ok:'Замовлення № {no} прийнято! Менеджер перевірить наявність і звʼяжеться з вами найближчим часом.',o_ok_nc:'Замовлення № {no} прийнято! Дзвонити не будемо — підготуємо відправку і напишемо номер ТТН.',o_fail:'Не вдалося надіслати замовлення. Надішліть його, будь ласка, через месенджер нижче — текст уже готовий.',o_again:'Новий кошик',o_how:'Ціни та наявність підтвердить менеджер. Доставка — за тарифами Нової пошти.',
   o_copied:'Відкриваємо чат. Якщо поле повідомлення порожнє, натисніть «Вставити» й надішліть.',o_open:'Відкрити контакти',o_manual:'Скопіюйте текст і надішліть нам:',
   o_need:'Вкажіть імʼя, прізвище і телефон',o_viber:'Замовлення скопійоване. На сторінці контактів натисніть Viber, а в чаті — «Вставити» й надішліть.',o_clear:'Очистити',o_hdr:'Замовлення з каталогу Аква Форсайт',
   foot:'Ціни в гривнях, оновлюються щодня. Наявність і підсумкову вартість підтверджує менеджер.',lang_note:'Назви товарів подано українською.'},
- ru:{ask_hint:'Напишите инженеру, где вам удобно',ask_call:'Позвонить:',askeng:'Спросить инженера',title:'Каталог и цены',ph:'Название, код или артикул',order:'Мой список',task:'Что убрать из воды',sort:'Сортировка',s_def:'по разделам',s_pu:'цена ↑ дешевле',s_pd:'цена ↓ дороже',s_c:'по коду',s_n:'по названию',contact_s:'Связаться',
+ ru:{ask_hint:'Напишите инженеру, где вам удобно',ask_call:'Позвонить:',askeng:'Спросить инженера',title:'Каталог и цены',ph:'Название, код или артикул',order:'Корзина',task:'Что убрать из воды',sort:'Сортировка',s_def:'по разделам',s_pu:'цена ↑ дешевле',s_pd:'цена ↓ дороже',s_c:'по коду',s_n:'по названию',contact_s:'Связаться',
   rm:['Жёсткость','Железо','Марганец','Органика, цвет','Аммоний','Нитраты','Сероводород','Хлор','Мутность','Коррекция pH','Соли','Бактерии'],
   items:'товаров',sections:'Разделы',updated:'цены обновлены',shown:'показано',f_stock:'есть в наличии',f_priced:'только с ценой',compact:'компактно',
   hint0:'Выберите одну или несколько задач: останутся товары, которые закрывают все.',hint1:'Найдено:',reset:'Сбросить фильтры',
   ask:'цену уточняйте',per:'за',st:['нет в наличии','в наличии','под заказ'],pack:'Фасовка',price:'Цена',qty:'Кол-во',comp:'Состав комплекта',
   code:'Код',avail:'Наличие',removes:'Убирает',params:'Параметры',res:'Ресурс',purpose:'Назначение',replace:'Похожие товары',unit1:'1 шт.',
   buy:'Купить на сайте',add:'Добавить в список',added:'В списке',empty:'Ничего не найдено. Измените запрос или сбросьте фильтры.',
-  o_empty:'Список пуст. Нажимайте «+» возле интересующих товаров.',o_total:'Итого',o_noprice:'цену уточнит менеджер',
+  o_empty:'Корзина пуста. Нажимайте «+» возле товаров, которые хотите заказать.',o_total:'Итого',o_noprice:'цену уточнит менеджер',
 
-  o_name:'Имя',o_ed:'ЕГРПОУ / ИНН или название плательщика',o_opt:'необязательно',o_need_ed:'Укажите ЕГРПОУ / ИНН или название компании-плательщика',o_nc:'Заказ подтверждаю (не перезванивать)',o_mm:'Связь через мессенджер',o_rc:'Получатель',o_rc0:'Я',o_rc1:'Другой человек',o_rs:'Фамилия получателя',o_rn:'Имя получателя',o_rp:'Телефон получателя',o_need_r:'Укажите фамилию, имя и телефон получателя',o_sur:'Фамилия',o_phone:'Телефон',o_city:'Город (Новая почта)',o_wh:'Отделение или почтомат',o_city_ph:'Начните вводить название',o_wh_ph:'Номер или улица',o_city_first:'Сначала выберите город',o_none:'Не найдено, оставьте как есть',o_load:'Ищем…',o_pay:'Оплата',o_comment:'Комментарий',
+  o_name:'Имя',o_ed:'ЕГРПОУ / ИНН или название плательщика',o_opt:'необязательно',o_need_ed:'Укажите ЕГРПОУ / ИНН или название компании-плательщика',o_nc:'Не звоните для уточнения — заказ подтверждаю',o_mm:'Если есть вопросы — напишите в Viber / Telegram, а не звоните',o_rc:'Получатель',o_rc0:'Я',o_rc1:'Другой человек',o_rs:'Фамилия получателя',o_rn:'Имя получателя',o_rp:'Телефон получателя',o_need_r:'Укажите фамилию, имя и телефон получателя',o_sur:'Фамилия',o_phone:'Телефон',o_city:'Город (Новая почта)',o_wh:'Отделение или почтомат',o_city_ph:'Начните вводить название',o_wh_ph:'Номер или улица',o_city_first:'Сначала выберите город',o_none:'Не найдено, оставьте как есть',o_load:'Ищем…',o_pay:'Оплата',o_comment:'Комментарий',
   pays:['Наложенный платёж (оплата при получении)','Оплата на счёт ФЛП','Счёт-фактура с НДС'],
-  o_send:'Отправить заказ',o_how:'Нажмите мессенджер, которым пользуетесь: откроется чат с нами и готовый заказ. Если текст не появился, нажмите «Вставить» — заказ уже скопирован. Менеджер подтвердит наличие и цену.',
+  o_send:'Оформить заказ',o_dup:'Или отправьте заказ в мессенджер:',o_sending:'Отправляем…',o_ok:'Заказ № {no} принят! Менеджер проверит наличие и свяжется с вами в ближайшее время.',o_ok_nc:'Заказ № {no} принят! Звонить не будем — подготовим отправку и напишем номер ТТН.',o_fail:'Не удалось отправить заказ. Отправьте его, пожалуйста, через мессенджер ниже — текст уже готов.',o_again:'Новая корзина',o_how:'Цены и наличие подтвердит менеджер. Доставка — по тарифам Новой почты.',
   o_copied:'Открываем чат. Если поле сообщения пустое, нажмите «Вставить» и отправьте.',o_open:'Открыть контакты',o_manual:'Скопируйте текст и отправьте нам:',
   o_need:'Укажите имя, фамилию и телефон',o_viber:'Заказ скопирован. На странице контактов нажмите Viber, а в чате — «Вставить» и отправьте.',o_clear:'Очистить',o_hdr:'Заказ из каталога Аква Форсайт',
   foot:'Цены в гривнах, обновляются ежедневно. Наличие и итоговую стоимость подтверждает менеджер.',lang_note:'Названия товаров указаны на украинском.'},
- en:{ask_hint:'Message our engineer',ask_call:'Call:',askeng:'Ask an engineer',title:'Catalogue and prices',ph:'Name, code or part number',order:'My list',task:'What to remove from water',sort:'Sort',s_def:'by section',s_pu:'price ↑ low first',s_pd:'price ↓ high first',s_c:'by code',s_n:'by name',contact_s:'Contact us',
+ en:{ask_hint:'Message our engineer',ask_call:'Call:',askeng:'Ask an engineer',title:'Catalogue and prices',ph:'Name, code or part number',order:'Cart',task:'What to remove from water',sort:'Sort',s_def:'by section',s_pu:'price ↑ low first',s_pd:'price ↓ high first',s_c:'by code',s_n:'by name',contact_s:'Contact us',
   rm:['Hardness','Iron','Manganese','Organics, colour','Ammonium','Nitrates','Hydrogen sulfide','Chlorine','Turbidity','pH correction','Dissolved salts','Bacteria'],
   items:'products',sections:'Sections',updated:'prices updated',shown:'shown',f_stock:'in stock',f_priced:'with price only',compact:'compact',
   hint0:'Pick one or more problems: only products that solve all of them stay.',hint1:'Found:',reset:'Clear filters',
   ask:'price on request',per:'per',st:['out of stock','in stock','to order'],pack:'Pack',price:'Price',qty:'Qty',comp:'Kit contents',
   code:'Code',avail:'Availability',removes:'Removes',params:'Specs',res:'Capacity',purpose:'Purpose',replace:'Similar products',unit1:'1 pc',
   buy:'Buy on our website',add:'Add to list',added:'In list',empty:'Nothing found. Change the search or clear the filters.',
-  o_empty:'Your list is empty. Press «+» next to the products you need.',o_total:'Total',o_noprice:'price to be confirmed',
+  o_empty:'Your cart is empty. Press «+» next to the products you want to order.',o_total:'Total',o_noprice:'price to be confirmed',
 
-  o_name:'Name',o_ed:'Company code / tax ID or payer name',o_opt:'optional',o_need_ed:'Enter the company code / tax ID or payer name',o_nc:'I confirm the order (no call needed)',o_mm:'Contact me via messenger',o_rc:'Recipient',o_rc0:'Me',o_rc1:'Someone else',o_rs:'Recipient surname',o_rn:'Recipient name',o_rp:'Recipient phone',o_need_r:'Enter the recipient surname, name and phone',o_sur:'Surname',o_phone:'Phone',o_city:'City (Nova Poshta)',o_wh:'Branch or parcel locker',o_city_ph:'Start typing',o_wh_ph:'Number or street',o_city_first:'Choose a city first',o_none:'Not found, keep as typed',o_load:'Searching…',o_pay:'Payment',o_comment:'Comment',
+  o_name:'Name',o_ed:'Company code / tax ID or payer name',o_opt:'optional',o_need_ed:'Enter the company code / tax ID or payer name',o_nc:'No need to call me — I confirm the order',o_mm:'If anything is unclear, message me in Viber / Telegram instead of calling',o_rc:'Recipient',o_rc0:'Me',o_rc1:'Someone else',o_rs:'Recipient surname',o_rn:'Recipient name',o_rp:'Recipient phone',o_need_r:'Enter the recipient surname, name and phone',o_sur:'Surname',o_phone:'Phone',o_city:'City (Nova Poshta)',o_wh:'Branch or parcel locker',o_city_ph:'Start typing',o_wh_ph:'Number or street',o_city_first:'Choose a city first',o_none:'Not found, keep as typed',o_load:'Searching…',o_pay:'Payment',o_comment:'Comment',
   pays:['Cash on delivery (pay on receipt)','Bank transfer','VAT invoice'],
-  o_send:'Send order',o_how:'Tap the messenger you use: a chat with us opens with your order filled in. If the text is missing, tap Paste: the order is already copied. A manager will confirm availability and price.',
+  o_send:'Place order',o_dup:'Or send the order via messenger:',o_sending:'Sending…',o_ok:'Order № {no} received! A manager will check availability and contact you shortly.',o_ok_nc:'Order № {no} received! We will not call — we will ship and send you the tracking number.',o_fail:'The order could not be sent. Please send it via a messenger below — the text is ready.',o_again:'New cart',o_how:'A manager will confirm prices and availability. Delivery at Nova Poshta rates.',
   o_copied:'Opening the chat. If the message box is empty, tap Paste and send.',o_open:'Open contacts',o_manual:'Copy this text and send it to us:',
   o_need:'Enter your name, surname and phone',o_viber:'Order copied. On the contacts page tap Viber, then Paste in the chat and send.',o_clear:'Clear',o_hdr:'Order from the Aqua Foresight catalogue',
   foot:'Prices in hryvnias, updated daily. A manager confirms availability and the final price.',lang_note:'Product names are given in Ukrainian.'}
@@ -526,7 +533,7 @@ function chrome(){
 /* ---------- order list ---------- */
 const oitem = o => { const it = BYCODE.get(o.c); return it ? {it, v: it.v[o.v] || prim(it)} : null; };
 function totals(){ let sum = 0, n = 0, unk = 0; for (const o of st.order){ const x = oitem(o); if (!x) continue; n++; if (!x.v.r){ unk++; continue; } sum += x.v.r * o.q; } return {sum, n, unk}; }
-function cartBtn(){ const t = totals(), b = $('cart'); b.classList.toggle('idle', !t.n); b.innerHTML = `<span class="cl">${T('order')}</span>${t.n ? ` <b class="cn">${t.n}</b><span class="cs"> · <b>${nf(t.sum)} ₴</b></span>` : ''}`; }
+function cartBtn(){ const t = totals(), b = $('cart'); b.classList.toggle('idle', !t.n); if (t.n > (+b.dataset.n || 0)){ b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); } b.dataset.n = t.n; b.setAttribute('aria-label', T('order') + (t.n ? ' · ' + t.n : '')); b.innerHTML = `<svg class="ci" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM1 2v2h2l3.6 7.6-1.4 2.4c-.1.3-.2.6-.2 1 0 1.1.9 2 2 2h12v-2H7.4c-.1 0-.2-.1-.2-.2v-.1l.9-1.7h7.4c.8 0 1.4-.4 1.7-1l3.6-6.5c.3-.5-.1-1.1-.7-1.1H5.2l-.9-2H1Z"/></svg><span class="cl">${T('order')}</span>${t.n ? ` <b class="cn">${t.n}</b><span class="cs"> · <b>${nf(t.sum)} ₴</b></span>` : ''}`; }
 function addToOrder(i, vi){
   const it = DATA[i]; const v = vi == null ? it.p : +vi;
   const o = st.order.find(o => o.c === it.c && o.v === v);
@@ -551,6 +558,7 @@ function orderText(){
   if (+f.pay && (f.ed || '').trim()) lines.push(`${T('o_ed')}: ${f.ed.trim()}`);
   if (f.m) lines.push(`${T('o_comment')}: ${f.m}`);
   if (f.nc) lines.push('✔ ' + T('o_nc'));
+  if (f.mm) lines.push('✔ ' + T('o_mm'));
   return lines.join('\n');
 }
 function edLabel(){ return T('o_ed') + (+st.form.pay === 1 ? ` (${T('o_opt')})` : ''); }
@@ -575,15 +583,17 @@ function drawer(msg){
       + `<label><label>${T('o_pay')}<select id="f-pay">${T('pays').map((p, k) => `<option value="${k}"${+f.pay === k ? ' selected' : ''}>${p}</option>`).join('')}</select></label>`
       + `<label id="f-edbox"${+f.pay ? '' : ' hidden'}><span id="f-edl">${edLabel()}</span><input id="f-ed" value="${esc(f.ed || '')}" autocomplete="off"></label>`
       + `<label>${T('o_comment')}<textarea id="f-m">${esc(f.m)}</textarea></label>`
-      + `<label class="ck"><input type="checkbox" id="f-nc"${f.nc ? ' checked' : ''}>${T('o_nc')}</label></div><p class="note">${T('o_how')}</p>`;
+      + `<label class="ck"><input type="checkbox" id="f-nc"${f.nc ? ' checked' : ''}>${T('o_nc')}</label>`
+      + `<label class="ck"><input type="checkbox" id="f-mm"${f.mm ? ' checked' : ''}>${T('o_mm')}</label>`
+      + `<input class="hp" id="f-hp" tabindex="-1" autocomplete="off" aria-hidden="true"></div><p class="note">${T('o_how')}</p>`;
     if (msg) h += msg;
   }
   $('dbody').innerHTML = h;
-  $('dfoot').innerHTML = t.n ? `<div class="lbl" style="flex-basis:100%;margin:0">${T('o_send')}</div>` + Object.entries(MSGN).map(([k, [n, c]]) => `<button type="button" class="btn msg" data-msg="${k}" style="--c:${c}">${n}</button>`).join('')
+  $('dfoot').innerHTML = t.n ? `<button type="button" class="btn pri big" id="osubmit">${T('o_send')}</button><div class="lbl" style="flex-basis:100%;margin:4px 0 0">${T('o_dup')}</div>` + Object.entries(MSGN).map(([k, [n, c]]) => `<button type="button" class="btn msg" data-msg="${k}" style="--c:${c}">${n}</button>`).join('')
     + `<button type="button" class="btn" id="oclear">${T('o_clear')}</button>` : '';
 }
 function openDrawer(on){ $('drawer').hidden = !on; $('scrim').hidden = !on; if (on) drawer(); }
-async function send(kind){
+function valid(){
   const F = st.form, bad = {'f-n': !F.n.trim(), 'f-s': !(F.s || '').trim(), 'f-p': F.p.replace(/\D/g, '').length < 9};
   if (+F.pay === 2) bad['f-ed'] = !(F.ed || '').trim();
   const badR = F.rc ? {'f-rn': !(F.rn || '').trim(), 'f-rs': !(F.rs || '').trim(), 'f-rp': (F.rp || '').replace(/\D/g, '').length < 9} : {};
@@ -591,8 +601,12 @@ async function send(kind){
     Object.assign(bad, badR);
     drawer(`<p class="note" style="color:var(--bad)">${Object.values(badR).some(Boolean) && !Object.entries(bad).some(([k, v]) => v && !(k in badR)) ? T('o_need_r') : bad['f-ed'] && !bad['f-n'] && !bad['f-s'] && !bad['f-p'] ? T('o_need_ed') : T('o_need')}</p>`);
     for (const id in bad) { const el = $(id); if (el && bad[id]) el.classList.add('err'); }
-    return;
+    return false;
   }
+  return true;
+}
+async function send(kind){
+  if (!valid()) return;
   const text = orderText();
   let framed = false; try { framed = window.top !== window.self; } catch (e) { framed = true; }
   const viaContacts = kind === 'viber' && framed;   // viber:// is blocked inside an embedded frame: open the contacts page instead
@@ -602,6 +616,31 @@ async function send(kind){
   try { await navigator.clipboard.writeText(text); } catch (e) { copied = false; }
   drawer(copied ? `<p class="note" style="color:var(--good)"><b>${viaContacts ? T('o_viber') : T('o_copied')}</b></p>`
     : `<p class="note">${T('o_manual')}</p><textarea class="copybox" readonly>${esc(text)}</textarea><p class="note"><a href="${LINK}" target="_blank" rel="noopener">${T('o_open')} ↗</a></p>`);
+}
+
+/* order goes straight to the managers (Telegram + email + sheet) */
+const ORDER_URL = 'https://script.google.com/macros/s/AKfycbwhUaHx73-lbVkU83aUxVizB3J9ibTHcp_yf2gDiKlehXr0fJC2ufE5wK_K374mtFdo/exec';
+let sending = false;
+async function submitOrder(){
+  if (sending || !valid()) return;
+  const F = st.form, b = $('osubmit');
+  if ($('f-hp') && $('f-hp').value) return;
+  sending = true; if (b){ b.disabled = true; b.textContent = T('o_sending'); }
+  const items = st.order.map(o => { const x = oitem(o); return x && {c: x.it.c, name: x.it.n, l: x.it.v.length > 1 ? x.v.l || '' : '', q: o.q, r: x.v.r || 0}; }).filter(Boolean);
+  const body = {items, s: F.s, n: F.n, p: F.p, rc: +F.rc || 0, rs: F.rs, rn: F.rn, rp: F.rp, c: F.c, w: F.w, pay: L.uk.pays[+F.pay], ed: +F.pay ? F.ed : '', m: F.m, nc: !!F.nc, mm: !!F.mm, lang: st.lang, hp: ''};
+  let res = null;
+  try {
+    const r = await fetch(ORDER_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(body)});
+    res = await r.json();
+  } catch (e) { res = null; }
+  sending = false;
+  if (res && res.ok){
+    const nc = F.nc, old = st.order; st.order = []; F.m = ''; save(); cartBtn(); old.forEach(o => { const it = BYCODE.get(o.c); if (it) refreshAdd(it); });
+    $('dbody').innerHTML = `<p class="note" style="color:var(--good);font-size:14px"><b>${T(nc ? 'o_ok_nc' : 'o_ok').replace('{no}', esc(res.no))}</b></p>`;
+    $('dfoot').innerHTML = `<button type="button" class="btn" id="dclose2">${T('o_again')}</button>`;
+  } else {
+    drawer(`<p class="note" style="color:var(--bad)"><b>${T('o_fail')}</b></p>`);
+  }
 }
 
 /* copy protection (deterrent) */
@@ -632,6 +671,8 @@ document.addEventListener('click', e => {
   else if (d.del){ const o = st.order.splice(+d.del, 1)[0]; save(); drawer(); cartBtn(); refreshAdd(BYCODE.get(o.c)); }
   else if (b.id === 'oclear'){ const old = st.order; st.order = []; save(); drawer(); cartBtn(); old.forEach(o => { const it = BYCODE.get(o.c); if (it) refreshAdd(it); }); }
   else if (d.msg) send(d.msg);
+  else if (b.id === 'osubmit') submitOrder();
+  else if (b.id === 'dclose2') openDrawer(false);
 });
 document.addEventListener('input', e => {
   const id = e.target.id, map = {'f-ed':'ed', 'f-n':'n', 'f-s':'s', 'f-nc':'nc', 'f-mm':'mm', 'f-rs':'rs', 'f-rn':'rn', 'f-rp':'rp', 'f-p':'p', 'f-c':'c', 'f-w':'w', 'f-pay':'pay', 'f-m':'m'};
